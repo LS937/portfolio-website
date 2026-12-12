@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-concrete: #e6e6e1;
+  --color-slab: #f1f1ed;
+  --color-charcoal: #1c1e21;
+  --color-stone: #6a6b68;
+  --color-ultramarine: #2445a6;
+  --color-ochre: #e2a62e;
+  --color-signal: #c4392a;
+  --color-rule: rgb(28 30 33 / 0.14);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-concrete);
+  color: var(--color-charcoal);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga", "calt";
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+}
+
+::selection {
+  background: var(--color-ultramarine);
+  color: #fff;
+}
+
+/* Wide display cut of Archivo, used for headings and the name. */
+.type-display {
+  font-variation-settings: "wdth" 115;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.type-heading {
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet underline that thickens on hover — used for inline links. */
+.link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: rgb(28 30 33 / 0.3);
+  transition:
+    text-decoration-color 0.25s var(--ease-out-soft),
+    color 0.25s var(--ease-out-soft);
+}
+.link:hover {
+  color: var(--color-ultramarine);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ultramarine);
+  outline-offset: 3px;
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 0.06em;
+  vertical-align: -0.12em;
+  background: var(--color-ultramarine);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
